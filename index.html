@@ -592,8 +592,11 @@ footer{padding:clamp(48px,6vw,80px) clamp(24px,5vw,72px) 40px;border-top:1px sol
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script type="module">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.min.js';
+  window.THREE = THREE;
+  window.dispatchEvent(new Event('three-ready'));
+</script>
 <script>
 'use strict';
 
@@ -862,18 +865,8 @@ window.addEventListener('keydown', e => {
   document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; shown = false; });
 })();
 
-// ── Lenis Smooth Scroll ───────────────────────────────────────────────────────
-(function() {
-  if (typeof Lenis === 'undefined') return;
-  if (reducedMotion) return;
-  const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-  window._lenis = lenis;
-  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-})();
-
 // ── Three.js 3D Elements ──────────────────────────────────────────────────────
-(function() {
+function init3D() {
   if (typeof THREE === 'undefined') return;
   if (reducedMotion) return;
 
@@ -1096,7 +1089,10 @@ window.addEventListener('keydown', e => {
   // Handle case where a screen is already active on page load
   if (document.getElementById('screen-work')?.classList.contains('active'))  { reelInited = true; setTimeout(initReel, 120); }
   if (document.getElementById('screen-about')?.classList.contains('active')) { lensInited = true; setTimeout(initLens, 120); }
-})();
+}
+// Three.js is loaded as a module (async) — start once it's ready
+if (window.THREE) init3D();
+else window.addEventListener('three-ready', init3D, { once: true });
 
 // ── Mobile nav ────────────────────────────────────────────────────────────────
 (function() {

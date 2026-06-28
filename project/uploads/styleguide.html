@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Design System — Styleguide</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--color-bg-000);
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--container-max); margin: 0 auto; padding: var(--space-8) var(--gutter); }
+  header.sg { border-bottom: 1px solid var(--color-border); }
+  .eyebrow {
+    font-size: var(--text-sm); text-transform: uppercase;
+    letter-spacing: var(--tracking-caps); color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+  h1.sg { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: var(--weight-bold);
+    line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); color: var(--color-text-primary); }
+  .sub { font-size: var(--text-lg); color: var(--color-text-secondary); margin-top: var(--space-4); max-width: 48ch; }
+  section.sg { padding: var(--space-8) 0; border-bottom: 1px solid var(--color-border); }
+  h2.sg { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-semibold);
+    color: var(--color-text-primary); margin-bottom: var(--space-2); letter-spacing: var(--tracking-tight); }
+  .section-note { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6); }
+
+  /* color swatches */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: var(--grid-gap); }
+  .swatch { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: var(--color-bg-200); }
+  .swatch .chip { height: 84px; }
+  .swatch .meta { padding: var(--space-3); }
+  .swatch .name { font-size: var(--text-sm); color: var(--color-text-primary); font-weight: var(--weight-medium); }
+  .swatch .var { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+
+  /* type specimens */
+  .type-row { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+  .type-row:last-child { border: 0; }
+  .type-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: var(--tracking-wide); }
+  .d4 { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: var(--weight-bold); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); color: var(--color-text-primary); }
+  .d2 { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--weight-semibold); color: var(--color-text-primary); }
+  .d1 { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-medium); color: var(--color-text-primary); }
+  .body { font-size: var(--text-base); color: var(--color-text-secondary); line-height: var(--leading-relaxed); max-width: 60ch; }
+  .cap { font-size: var(--text-sm); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+
+  /* spacing scale */
+  .spaces { display: flex; flex-direction: column; gap: var(--space-3); }
+  .space-item { display: flex; align-items: center; gap: var(--space-4); }
+  .space-bar { height: 14px; background: var(--color-accent); border-radius: var(--radius-sm); }
+  .space-item .lbl { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); width: 110px; }
+
+  /* gallery demo */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: var(--grid-gap); }
+  .card { position: relative; aspect-ratio: 16/9; border-radius: var(--radius-md); overflow: hidden;
+    cursor: pointer; transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out); }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .card .img { position: absolute; inset: 0; }
+  .g1 { background: linear-gradient(135deg,#2a3340,#4a5a52); }
+  .g2 { background: linear-gradient(135deg,#3a2a30,#6a4a3a); }
+  .g3 { background: linear-gradient(135deg,#26303a,#3a4a6a); }
+  .card .scrim { position: absolute; inset: 0; background: var(--overlay-scrim);
+    opacity: 0; transition: opacity var(--duration-base) var(--ease-out);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: var(--space-4); }
+  .card:hover .scrim, .card:focus-visible .scrim { opacity: 1; }
+  .card .title { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--color-text-primary); }
+  .card .metaline { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+
+  /* buttons */
+  .btns { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+  .btn { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-medium);
+    padding: var(--space-3) var(--space-5); border-radius: var(--radius-full); border: 1px solid transparent;
+    cursor: pointer; transition: all var(--duration-fast) var(--ease-out); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .btn-primary { background: var(--color-accent); color: var(--color-text-inverse); }
+  .btn-primary:hover { background: var(--color-accent-hover); }
+  .btn-ghost { background: transparent; border-color: var(--color-border-strong); color: var(--color-text-primary); }
+  .btn-ghost:hover { background: var(--color-bg-300); }
+  a.inline { color: var(--color-accent); text-underline-offset: 3px; }
+  a.inline:hover { color: var(--color-accent-hover); }
+
+  /* radius + shadow demo */
+  .tiles { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+  .tile { width: 120px; height: 84px; background: var(--color-bg-200); border: 1px solid var(--color-border);
+    display: flex; align-items: flex-end; padding: var(--space-2); }
+  .tile span { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
+</style>
+</head>
+<body>
+
+<header class="sg">
+  <div class="wrap">
+    <div class="eyebrow">Design System · Dark / Cinematic · Moss &amp; Ink</div>
+    <h1 class="sg">Andreas Reiberger</h1>
+    <p class="sub">Bewegtbild &amp; Foto. Ein ruhiges, dunkles System, das die Arbeiten leuchten lässt. Diese Seite ist die visuelle Vorschau der Tokens.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="sg">
+    <h2 class="sg">Farben</h2>
+    <p class="section-note">Tiefe Schwarzgrün-Basis (Ink), ein Moss-Akzent. Re-Skin nur über <code>--color-accent</code>.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--color-bg-000)"></div><div class="meta"><div class="name">BG 000</div><div class="var">--color-bg-000</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-bg-100)"></div><div class="meta"><div class="name">BG 100</div><div class="var">--color-bg-100</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-bg-200)"></div><div class="meta"><div class="name">BG 200</div><div class="var">--color-bg-200</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-bg-300)"></div><div class="meta"><div class="name">BG 300</div><div class="var">--color-bg-300</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-accent)"></div><div class="meta"><div class="name">Accent</div><div class="var">--color-accent</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-text-primary)"></div><div class="meta"><div class="name">Text primär</div><div class="var">--color-text-primary</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-text-muted)"></div><div class="meta"><div class="name">Text Meta</div><div class="var">--color-text-muted</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-border)"></div><div class="meta"><div class="name">Border</div><div class="var">--color-border</div></div></div>
+    </div>
+  </section>
+
+  <section class="sg">
+    <h2 class="sg">Typografie</h2>
+    <p class="section-note">Display-Face für Headlines, Sans für Body. Größen fluid (clamp).</p>
+    <div class="type-row"><div class="type-label">Hero · --text-4xl · display bold</div><div class="d4">One More Ride</div></div>
+    <div class="type-row"><div class="type-label">H2 · --text-2xl · display semibold</div><div class="d2">Ausgewählte Arbeiten</div></div>
+    <div class="type-row"><div class="type-label">H3 · --text-xl · display medium</div><div class="d1">Kurzfilm &amp; Dokumentation</div></div>
+    <div class="type-row"><div class="type-label">Body · --text-base · sans</div><div class="body">Filmproduzent und Masterstudent Digital Media Production. Diese Sektion zeigt, wie Fließtext in Lesebreite wirkt: ruhig, kontrastreich, ohne den Blick vom Bildmaterial zu ziehen.</div></div>
+    <div class="type-row"><div class="type-label">Label / Eyebrow · --text-sm · caps</div><div class="cap">Regie · 2025</div></div>
+  </section>
+
+  <section class="sg">
+    <h2 class="sg">Spacing</h2>
+    <p class="section-note">4px-Basis. Sektionsrhythmus über --space-9 / --space-10.</p>
+    <div class="spaces">
+      <div class="space-item"><div class="lbl">--space-2 · 8</div><div class="space-bar" style="width:8px"></div></div>
+      <div class="space-item"><div class="lbl">--space-4 · 16</div><div class="space-bar" style="width:16px"></div></div>
+      <div class="space-item"><div class="lbl">--space-5 · 24</div><div class="space-bar" style="width:24px"></div></div>
+      <div class="space-item"><div class="lbl">--space-6 · 32</div><div class="space-bar" style="width:32px"></div></div>
+      <div class="space-item"><div class="lbl">--space-7 · 48</div><div class="space-bar" style="width:48px"></div></div>
+      <div class="space-item"><div class="lbl">--space-8 · 64</div><div class="space-bar" style="width:64px"></div></div>
+      <div class="space-item"><div class="lbl">--space-9 · 96</div><div class="space-bar" style="width:96px"></div></div>
+    </div>
+  </section>
+
+  <section class="sg">
+    <h2 class="sg">Projekt-Galerie</h2>
+    <p class="section-note">Kern der Seite. Hover für Scrim + Caption. Tab-Taste zeigt den Fokusring.</p>
+    <div class="gallery">
+      <div class="card" tabindex="0"><div class="img g1"></div><div class="scrim"><div class="title">One More Ride</div><div class="metaline">Doku-Kurzfilm · 2025</div></div></div>
+      <div class="card" tabindex="0"><div class="img g2"></div><div class="scrim"><div class="title">Goldene Stunde</div><div class="metaline">Foto-Serie · 2024</div></div></div>
+      <div class="card" tabindex="0"><div class="img g3"></div><div class="scrim"><div class="title">Nachtschicht</div><div class="metaline">Musikvideo · 2024</div></div></div>
+    </div>
+  </section>
+
+  <section class="sg">
+    <h2 class="sg">Buttons &amp; Links</h2>
+    <div class="btns">
+      <button class="btn btn-primary">Showreel ansehen</button>
+      <button class="btn btn-ghost">Kontakt</button>
+      <span class="body">Inline-Link: <a class="inline" href="#">mehr zum Projekt</a></span>
+    </div>
+  </section>
+
+  <section class="sg" style="border-bottom:0">
+    <h2 class="sg">Radius &amp; Elevation</h2>
+    <div class="tiles">
+      <div class="tile" style="border-radius:var(--radius-sm)"><span>radius-sm</span></div>
+      <div class="tile" style="border-radius:var(--radius-md)"><span>radius-md</span></div>
+      <div class="tile" style="border-radius:var(--radius-lg)"><span>radius-lg</span></div>
+      <div class="tile" style="border-radius:var(--radius-md); box-shadow:var(--shadow-md); border-color:transparent"><span>shadow-md</span></div>
+      <div class="tile" style="border-radius:var(--radius-md); box-shadow:var(--shadow-lg); border-color:transparent"><span>shadow-lg</span></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

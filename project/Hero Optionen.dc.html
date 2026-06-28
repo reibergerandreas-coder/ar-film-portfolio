@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  image-slot { display: block; }
+</style>
+</helmet>
+
+<!-- ============ VARIANTE A — Full-Bleed Standbild ============ -->
+<div style="position:absolute; left:0; top:0; width:1180px;">
+  <div data-drags-parent="1" style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#5a6152; margin-bottom:14px; cursor:grab;">A · Full-Bleed Standbild</div>
+  <div data-screen-label="Hero A" style="position:relative; width:1180px; height:720px; background:#0a0d0b; border-radius:3px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,0.5); font-family:'Inter',sans-serif;">
+    <image-slot id="heroA-img" shape="rect" src="uploads/B6A56194-7B02-451E-9CC0-571A18A3E114-6056b9a0.jpeg" placeholder="Showreel-Standbild · 16:9 · dunkel, atmosphärisch" style="position:absolute; inset:0; width:100%; height:100%;"></image-slot>
+    <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(10,13,11,0.94) 0%, rgba(10,13,11,0.30) 48%, rgba(10,13,11,0.55) 100%);"></div>
+
+    <header style="position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:28px 44px;">
+      <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.01em; color:#eef1e8;">Andreas&nbsp;Reiberger</div>
+      <nav style="display:flex; gap:30px; align-items:center; font-size:14px;">
+        <span style="color:#6f8f4e; font-weight:500;">Arbeiten</span>
+        <span style="color:#c0c6b6;">Foto</span>
+        <span style="color:#c0c6b6;">Über</span>
+        <span style="color:#c0c6b6;">Kontakt</span>
+      </nav>
+    </header>
+
+    <div style="position:absolute; left:44px; bottom:48px; right:44px; display:flex; align-items:flex-end; justify-content:space-between; gap:40px;">
+      <div style="max-width:680px;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#9aa48a; margin-bottom:20px;">Filmproduzent &amp; Fotograf</div>
+        <h1 style="font-family:'Schibsted Grotesk',sans-serif; font-weight:800; font-size:78px; line-height:0.98; letter-spacing:-0.03em; color:#eef1e8; margin:0;">One More Ride</h1>
+        <p style="font-size:18px; line-height:1.55; color:#c0c6b6; margin:22px 0 0; max-width:46ch;">Bewegtbild und Fotografie aus München. Geschichten, die im Dunkeln leuchten — Kurzfilm, Doku und Bildserien.</p>
+        <div style="display:flex; gap:16px; align-items:center; margin-top:30px;">
+          <button style="display:inline-flex; align-items:center; gap:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; color:#0a0d0b; background:#6f8f4e; border:none; border-radius:999px; padding:14px 26px; cursor:pointer;">
+            <span style="font-size:12px;">▶</span> Showreel ansehen
+          </button>
+          <button style="font-family:'Inter',sans-serif; font-size:15px; font-weight:500; color:#eef1e8; background:transparent; border:1px solid #353d31; border-radius:999px; padding:14px 26px; cursor:pointer;">Arbeiten</button>
+        </div>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.1em; color:#828a78; text-align:right; line-height:1.8; white-space:nowrap;">MÜNCHEN<br>EST. 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VARIANTE B — Editorial Split ============ -->
+<div style="position:absolute; left:1380px; top:0; width:1180px;">
+  <div data-drags-parent="1" style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#5a6152; margin-bottom:14px; cursor:grab;">B · Editorial Split</div>
+  <div data-screen-label="Hero B" style="position:relative; width:1180px; height:720px; background:#0a0d0b; border-radius:3px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,0.5); font-family:'Inter',sans-serif; display:flex;">
+    <div style="width:48%; padding:40px 48px; display:flex; flex-direction:column;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.01em; color:#eef1e8;">AR</div>
+        <nav style="display:flex; gap:24px; font-size:13px;">
+          <span style="color:#6f8f4e; font-weight:500;">Arbeiten</span>
+          <span style="color:#c0c6b6;">Foto</span>
+          <span style="color:#c0c6b6;">Über</span>
+        </nav>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:40px 0;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#9aa48a; margin-bottom:26px;">Filmproduzent &amp; Fotograf — München</div>
+        <h1 style="font-family:'Schibsted Grotesk',sans-serif; font-weight:800; font-size:88px; line-height:0.92; letter-spacing:-0.035em; color:#eef1e8; margin:0;">Andreas<br>Reiberger</h1>
+        <p style="font-size:17px; line-height:1.6; color:#c0c6b6; margin:28px 0 0; max-width:40ch;">Bewegtbild zuerst. Ich produziere Kurzfilme, Dokumentationen und Musikvideos — und fotografiere in der Goldenen Stunde.</p>
+        <div style="display:flex; gap:14px; align-items:center; margin-top:34px;">
+          <button style="display:inline-flex; align-items:center; gap:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; color:#0a0d0b; background:#6f8f4e; border:none; border-radius:999px; padding:14px 26px; cursor:pointer;"><span style="font-size:12px;">▶</span> Showreel</button>
+          <button style="font-family:'Inter',sans-serif; font-size:15px; font-weight:500; color:#eef1e8; background:transparent; border:1px solid #353d31; border-radius:999px; padding:14px 26px; cursor:pointer;">Kontakt</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; color:#5a6152;">
+        <span>SELECTED WORK 2024–26</span>
+        <span>↓ SCROLL</span>
+      </div>
+    </div>
+    <div style="width:52%; position:relative;">
+      <image-slot id="heroB-img" shape="rect" src="uploads/B6A56194-7B02-451E-9CC0-571A18A3E114-6056b9a0.jpeg" placeholder="Vertikales Still · Porträt oder Filmset" style="position:absolute; inset:0; width:100%; height:100%;"></image-slot>
+      <div style="position:absolute; inset:0; background:linear-gradient(to left, transparent 70%, rgba(10,13,11,0.7) 100%);"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VARIANTE C — Zentriert, ruhig ============ -->
+<div style="position:absolute; left:2760px; top:0; width:1180px;">
+  <div data-drags-parent="1" style="font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#5a6152; margin-bottom:14px; cursor:grab;">C · Zentriert &amp; Ruhig</div>
+  <div data-screen-label="Hero C" style="position:relative; width:1180px; height:720px; background:#0a0d0b; border-radius:3px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,0.5); font-family:'Inter',sans-serif;">
+    <header style="position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:28px 44px; border-bottom:1px solid #1c211a;">
+      <div style="font-family:'Schibsted Grotesk',sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.01em; color:#eef1e8;">Andreas&nbsp;Reiberger</div>
+      <nav style="display:flex; gap:30px; align-items:center; font-size:14px;">
+        <span style="color:#6f8f4e; font-weight:500;">Arbeiten</span>
+        <span style="color:#c0c6b6;">Foto</span>
+        <span style="color:#c0c6b6;">Über</span>
+        <span style="color:#c0c6b6;">Kontakt</span>
+      </nav>
+    </header>
+
+    <div style="position:absolute; top:118px; left:0; right:0; text-align:center; padding:0 44px;">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:#9aa48a; margin-bottom:24px;">Filmproduzent &amp; Fotograf</div>
+      <h1 style="font-family:'Schibsted Grotesk',sans-serif; font-weight:800; font-size:92px; line-height:0.95; letter-spacing:-0.035em; color:#eef1e8; margin:0;">Andreas Reiberger</h1>
+      <p style="font-size:18px; line-height:1.6; color:#c0c6b6; margin:26px auto 0; max-width:52ch;">Bewegtbild und Fotografie aus München. Ich erzähle Geschichten in Licht und Schatten — vom Kurzfilm bis zur Bildserie.</p>
+      <button style="display:inline-flex; align-items:center; gap:10px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; color:#0a0d0b; background:#6f8f4e; border:none; border-radius:999px; padding:14px 28px; cursor:pointer; margin-top:30px;"><span style="font-size:12px;">▶</span> Showreel ansehen</button>
+    </div>
+
+    <div style="position:absolute; left:44px; right:44px; bottom:44px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
+      <div style="position:relative;">
+        <image-slot id="heroC-1" shape="rounded" radius="8" src="uploads/B6A56194-7B02-451E-9CC0-571A18A3E114-6056b9a0.jpeg" placeholder="Film · 16:9" style="width:100%; aspect-ratio:16/9;"></image-slot>
+      </div>
+      <div style="position:relative;">
+        <image-slot id="heroC-2" shape="rounded" radius="8" src="uploads/163F8592-E0A2-480D-AA9D-0E6D4C97F035_1_105_c.jpeg" placeholder="Foto · 16:9" style="width:100%; aspect-ratio:16/9;"></image-slot>
+      </div>
+      <div style="position:relative;">
+        <image-slot id="heroC-3" shape="rounded" radius="8" src="uploads/5180B4E4-C53B-4284-B1FF-6D9A15A3DBAB_1_105_c.jpeg" placeholder="Film · 16:9" style="width:100%; aspect-ratio:16/9;"></image-slot>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
